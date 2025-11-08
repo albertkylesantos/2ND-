@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy 2nd Monthsary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, sans-serif;
+      background: #fff5fa;
+      color: #222;
+      overflow-x:hidden;
+    }
+    header{
+      text-align:center;
+      padding:70px 20px;
+      background:linear-gradient(135deg,#ff8eb4,#ff5d94);
+      color:white;
+      position:relative;
+      overflow:hidden;
+    }
+    header h1{
+      font-family: Great Vibes;
+      font-size:60px;
+      margin:0;
+      animation: fadeDown 1.3s ease;
+    }
+    @keyframes fadeDown{
+      from{opacity:0; transform:translateY(-20px);} to{opacity:1; transform:translateY(0);}
+    }
+
+    /* floating hearts */
+    .heart{
+      position:absolute;
+      width:15px;
+      height:15px;
+      background:#ffccd9;
+      transform:rotate(45deg);
+      animation: floatUp 5s linear infinite;
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:15px;
+      height:15px;
+      background:#ffccd9;
+      border-radius:50%;
+    }
+    .heart:before{top:-8px; left:0;}
+    .heart:after{left:8px; top:0;}
+
+    @keyframes floatUp{
+      from{transform:translateY(0) rotate(45deg); opacity:1;} 
+      to{transform:translateY(-120px) rotate(45deg); opacity:0;}
+    }
+
+    /* sections */
+    .section{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:30px;
+      padding:70px 20px;
+      max-width:1000px;
+      margin:auto;
+      opacity:0;
+      transform:translateY(40px);
+      transition:.8s ease;
+    }
+    .show{
+      opacity:1!important;
+      transform:translateY(0)!important;
+    }
+
+    .section:nth-child(even){flex-direction:row-reverse;}
+
+    .section img{
+      width:320px;
+      height:320px;
+      object-fit:cover;
+      border-radius:20px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.15);
+      transition:.4s ease;
+    }
+    .section img:hover{
+      transform:scale(1.05);
+    }
+
+    .text{
+      max-width:380px;
+      font-size:22px;
+      line-height:1.5;
+      font-weight:500;
+      color:#444;
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn{
+      from{opacity:0;} to{opacity:1;}
+    }
+
+    /* Final message */
+    .final-message{
+      padding:80px 20px;
+      background:#ffe0ec;
+      text-align:center;
+      opacity:0;
+      transform:translateY(40px);
+      transition:.8s ease;
+    }
+
+    .final-message h2{
+      font-family:Great Vibes;
+      font-size:48px;
+      margin-bottom:20px;
+    }
+
+    .final-message p{
+      max-width:650px;
+      margin:auto;
+      font-size:20px;
+      line-height:1.6;
+    }
+
+    /* Scroll indicator */
+    .scroll{
+      position:absolute;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      font-size:14px;
+      opacity:.8;
+      animation: bounce 1.4s infinite;
+    }
+    @keyframes bounce{
+      0%,100%{transform:translate(-50%,0);} 50%{transform:translate(-50%,8px);} 
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background Music -->
+<div style="text-align:center; margin-top:20px;">
+<button id="playMusic" style="padding:10px 20px; border:none; background:#ff8abf; color:white; border-radius:10px; cursor:pointer; font-size:18px;">▶ Play Music</button>
+</div>
+
+
+<audio id="bgm" loop>
+<!-- Replace this with your actual Nobya mp3 link -->
+<source src="audio/David Cook -  Always be my Baby.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+// Play music when button is clicked
+const btn = document.getElementById('playMusic');
+const audio = document.getElementById('bgm');
+btn.addEventListener('click', () => {
+audio.play();
+btn.style.display = 'none';
+});
+</script>
+
+<header>
+  <h1>Happy 2nd Monthsary Love</h1>
+  <p style="font-size:18px; margin-top:10px">Two months down, forever to go. 💕</p>
+  <div class="scroll">Scroll down ↓</div>
+</header>
+
+<!-- Section 1 -->
+<div class="section">
+  <img src="img/1.jpeg" alt="photo1">
+  <div class="text">“Every moment with you becomes a memory I never want to forget.”</div>
+</div>
+
+<!-- Section 2 -->
+<div class="section">
+  <img src="img/2.jpeg" alt="photo2">
+  <div class="text">“Your smile is my favorite view, your voice my favorite sound.”</div>
+</div>
+
+<!-- Section 3 -->
+<div class="section">
+  <img src="img/3.jpeg" alt="photo3">
+  <div class="text">“Thank you for choosing me every single day.”</div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section">
+  <img src="img/4.jpeg" alt="photo4">
+  <div class="text">“With you, even the simplest days feel magical.”</div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section">
+  <img src="img/5.jpeg" alt="photo5">
+  <div class="text">“You make my world softer, brighter, and so much happier.”</div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section">
+  <img src="img/6.jpeg" alt="photo6">
+  <div class="text">“I fall for you a little more every single day.”</div>
+</div>
+
+<!--Final message-->
+<div class="final-message" id="finalMsg">
+  <h2>My Message for You my babyy</h2>
+  <p>Happy 2nd monthsary, Babyy. Thank you for loving me, caring for me,
+  and staying with me even in my imperfections and my endless mistakes. These two months with you(as your Boyfriend)
+  have been the softest, safest, and happiest days of my life. I may not be perfect,
+  but my heart is yours today and every day after this. I love you endlessly. nakaktuwa lang isipin na after
+    all na nangyari this past few weeks we're still partners and lovers HAWHWAHWAH omagahd kinikilig akoo anue baa
+    i hope this never ends and i hoping that you're the woman i bring to the altar and say "i do" in front of God
+    sorry natagalan ako for this, im sorry. again Happy 2nd Monthsary to both of us hun. your baby always love youu, i wab youuu </p>
+</div>
+
+<script>
+  // Floating hearts
+  function createHeart(){
+    const heart=document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left=Math.random()*100+'%';
+    heart.style.bottom='-20px';
+    heart.style.animationDuration=(3+Math.random()*3)+'s';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  }
+  setInterval(createHeart,400);
+
+  // Reveal sections on scroll
+  const sections=document.querySelectorAll('.section, .final-message');
+  window.addEventListener('scroll',()=>{
+    const trigger=window.innerHeight*0.85;
+    sections.forEach(sec=>{
+      const top=sec.getBoundingClientRect().top;
+      if(top<trigger) sec.classList.add('show');
+    });
+  });
+</script>
+
+</body>
+</html>
